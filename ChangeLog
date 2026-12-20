@@ -1,3 +1,8 @@
+2026.12.20, v17.4.0
+
+feature:
+- 7adff29 wisdom: pyproject.toml support, split npm and pypi, move logic from bin to lib/cli
+
 2026.12.19, v17.3.3
 
 feature:
