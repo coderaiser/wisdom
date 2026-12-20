@@ -42,7 +42,7 @@
     "minor": "^1.2.0",
     "parent-directories": "^3.0.0",
     "prepend": "^2.0.0",
-    "read-package-up": "^12.0.0",
+    "pyproject": "^1.2.0",
     "readjson": "^2.2.2",
     "redrun": "^13.0.0",
     "rendy": "^5.0.0",
@@ -52,7 +52,7 @@
   },
   "license": "MIT",
   "engines": {
-    "node": ">=22"
+    "node": "^22.16.0 || >=24"
   },
   "devDependencies": {
     "eslint": "^10.0.0",

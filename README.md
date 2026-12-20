@@ -105,6 +105,33 @@ When you need configure `wisdom` you could declare them in `package.json` (**wit
 }
 ```
 
+### pyproject.toml
+
+If there is no `package.json`, `wisdom` looks for `pyproject.toml`:
+
+```toml
+[project]
+name = "hello"
+version = "1.0.0"
+
+[project.urls]
+Repository = "https://github.com/coderaiser/hello"
+
+[tool.poe.tasks]
+"wisdom" = ["lint", "test"]
+"wisdom:build" = "uv lock && uv build"
+
+[tool.wisdom]
+commitType = "colon"
+releaseTriesCount = 10
+branch = "master"
+```
+
+- scripts are taken from `tool.poe.tasks`, `wisdom`, `wisdom:type`, `wisdom:build` and `wisdom:done` work the same way as in `package.json`;
+- options are taken from `[tool.wisdom]`;
+- version is updated in `pyproject.toml`, so read it in code with `importlib.metadata.version('hello')`;
+- `npm publish` is never called, publish to `PyPI` from CI on a tag.
+
 ## License
 
 MIT
